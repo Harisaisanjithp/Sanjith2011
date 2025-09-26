@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Communication Skills — Practice Hub</title>
+  <meta name="description" content="Interactive one-page site to learn and practice communication skills." />
+  <style>
+    /* Basic reset */
+    * {box-sizing: border-box;}
+    html,body {height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa6b2; --accent:#06b6d4; --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+    }
+    body {
+      background: linear-gradient(180deg, #071023 0%, #081428 100%);
+      color: #e6eef3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap {width:100%;max-width:var(--max-width);}
+
+    header {
+      display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px;
+    }
+    .brand {display:flex;gap:12px;align-items:center;}
+    .logo {
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#3b82f6);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#04263a;font-size:20px;
+      box-shadow:0 6px 18px rgba(6,182,212,0.12);
+    }
+    h1 {margin:0;font-size:20px;letter-spacing:-0.2px;}
+    p.lead {margin:0;color:var(--muted);font-size:14px;}
+
+    nav {display:flex;gap:8px;align-items:center;}
+    nav a {
+      color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;
+    }
+    nav a.primary {background:var(--glass);color:#eaf6fb;border:1px solid rgba(255,255,255,0.04);}
+
+    main {display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;}
+    @media(max-width:980px){ main{grid-template-columns:1fr;} .right-col{order:2;}}
+
+    .card {
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    section h2 {margin:0 0 8px 0;font-size:18px;}
+    .muted {color:var(--muted);font-size:14px;margin-bottom:12px;}
+
+    /* Skills grid */
+    .skills-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+    @media(max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+    .skill {
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);
+    }
+    .skill h3{margin:0 0 6px 0;font-size:15px;}
+    .skill p{margin:0;color:var(--muted);font-size:13px;}
+
+    /* Exercise area */
+    .exercise-area {display:flex;flex-direction:column;gap:10px;}
+    .prompt {background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;}
+    textarea{width:100%;min-height:120px;background:transparent;border:1px dashed rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit;resize:vertical;}
+    .btn {display:inline-block;padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#04263a;font-weight:600;cursor:pointer;}
+    .btn.ghost {background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);}
+    .controls {display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+
+    /* Mini quiz */
+    .quiz-q {margin-bottom:12px;}
+    .options {display:flex;flex-direction:column;gap:8px;}
+    .option {padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;}
+    .option.selected {outline:2px solid rgba(6,182,212,0.25);}
+
+    /* Right column widgets */
+    .right-col .widget {margin-bottom:16px;}
+    .progress-bar {height:10px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;}
+    .progress-bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3b82f6);width:0%;}
+
+    footer {margin-top:20px;color:var(--muted);font-size:13px;text-align:center;}
+
+    /* small print */
+    .resources ul {padding-left:18px;margin:6px 0;color:var(--muted);}
+    a.link {color:var(--accent);text-decoration:none;}
+    /* Printable */ @media print{
+      body{background:white;color:black;} .card{box-shadow:none;border:none;background:transparent;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="application" aria-labelledby="site-title">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">CS</div>
+        <div>
+          <h1 id="site-title">Communication Skills — Practice Hub</h1>
+          <p class="lead">Learn, practice, and track progress — one page to build better conversations.</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#skills" class="primary">Skills</a>
+        <a href="#exercise">Practice</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- LEFT / MAIN CONTENT -->
+      <div>
+        <section id="intro" class="card" aria-labelledby="intro-title">
+          <h2 id="intro-title">Welcome — How to use this page</h2>
+          <p class="muted">This page gives a short, actionable breakdown of core communication skills, practical exercises you can do now, and a short multiple-choice quiz to test understanding. Answers and practice completions are stored locally in your browser.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn" onclick="startPractice()">Start practice</button>
+            <button class="btn ghost" onclick="document.getElementById('exercise-input').focus()">Jump to exercise</button>
+          </div>
+        </section>
+
+        <section id="skills" class="card" aria-labelledby="skills-title" style="margin-top:16px;">
+          <h2 id="skills-title">Core communication skills</h2>
+          <p class="muted">Short descriptions and quick tips for each skill — try the practice prompts on the right.</p>
+          <div class="skills-grid" role="list">
+            <article class="skill" role="listitem" aria-labelledby="s1">
+              <h3 id="s1">Active Listening</h3>
+              <p>Pay attention, paraphrase, and ask clarifying questions. Tip: pause 1–2 seconds before responding.</p>
+            </article>
+
+            <article class="skill" role="listitem" aria-labelledby="s2">
+              <h3 id="s2">Clear & Concise Messaging</h3>
+              <p>State your main point first, keep sentences short, avoid jargon. Use the "one-sentence summary" rule.</p>
+            </article>
+
+            <article class="skill" role="listitem" aria-labelledby="s3">
+              <h3 id="s3">Empathy & Emotional Awareness</h3>
+              <p>Recognize feelings, validate them (not necessarily agree), and reflect back what you hear.</p>
+            </article>
+
+            <article class="skill" role="listitem" aria-labelledby="s4">
+              <h3 id="s4">Nonverbal Communication</h3>
+              <p>Eye contact, posture, facial expression, and tone matter. Align body language with words.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="exercise" class="card" style="margin-top:16px;">
+          <h2>Practice exercises</h2>
+          <p class="muted">Try the prompts below. Click <strong>Suggest</strong> for guidance, then write your response and get feedback.</p>
+
+          <div class="exercise-area">
+            <div class="prompt" id="exercise-prompt" tabindex="0" aria-live="polite">
+              <!-- Prompt filled by JS -->
+            </div>
+
+            <label for="exercise-input" class="muted">Your response</label>
+            <textarea id="exercise-input" aria-label="Your practice response" placeholder="Type your response here..."></textarea>
+
+            <div class="controls">
+              <button class="btn" id="check-btn">Get feedback</button>
+              <button class="btn ghost" id="suggest-btn">Suggest</button>
+              <button class="btn ghost" id="next-prompt-btn">Next prompt</button>
+              <div style="margin-left:auto;color:var(--muted);font-size:13px;">
+                Completed: <strong id="completed-count">0</strong>
+              </div>
+            </div>
+
+            <div id="feedback" class="muted" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="quiz" class="card" style="margin-top:16px;">
+          <h2>Mini quiz — 5 questions</h2>
+          <p class="muted">Test quick understanding. Results saved locally.</p>
+
+          <div id="quiz-area">
+            <!-- quiz content from JS -->
+          </div>
+
+          <div style="margin-top:10px;">
+            <button class="btn" id="start-quiz-btn">Start Quiz</button>
+            <button class="btn ghost" id="reset-quiz-btn">Reset Quiz</button>
+            <div style="margin-top:8px;color:var(--muted);">Score: <strong id="quiz-score">—</strong></div>
+          </div>
+        </section>
+
+        <section id="resources" class="card" style="margin-top:16px;">
+          <h2>Resources & next steps</h2>
+          <p class="muted">Short reading & practice resources to explore.</p>
+          <div class="resources">
+            <ul>
+              <li>Book: "Crucial Conversations" — quick guide to tough talks.</li>
+              <li>Practice: 10-minute daily active listening exercise.</li>
+              <li>Tip: Record yourself speaking for 90 seconds and listen back.</li>
+            </ul>
+            <p class="muted">Want a printable checklist? Use your browser print (Ctrl/Cmd+P).</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT / SIDEBAR -->
+      <aside class="right-col" aria-label="Sidebar">
+        <div class="card widget">
+          <h3 style="margin-top:0">Progress</h3>
+          <div class="muted">Practice completion & quiz progress</div>
+          <div style="margin-top:12px;">
+            <div class="progress-bar" aria-hidden="true"><i id="progress-fill"></i></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--muted);">
+              <div>Exercises</div><div id="progress-text">0 / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card widget">
+          <h3 style="margin-top:0">Daily prompt</h3>
+          <div class="muted" id="daily-prompt">Loading...</div>
+          <div style="margin-top:10px;">
+            <button class="btn" onclick="copyDaily()">Copy prompt</button>
+            <button class="btn ghost" onclick="startPractice()">Practice</button>
+          </div>
+        </div>
+
+        <div class="card widget">
+          <h3 style="margin-top:0">Quick tips</h3>
+          <ul style="margin:6px 0;color:var(--muted);font-size:13px;padding-left:18px;">
+            <li>Speak slower, pause for emphasis.</li>
+            <li>Ask open questions (how/what/why).</li>
+            <li>Summarize to check understanding.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built for practice · Local-only storage · Accessible controls · &nbsp;
+      <span style="opacity:0.8">© Communication Practice Hub</span>
+    </footer>
+  </div>
+
+  <script>
+    /* --- Data and state --- */
+    const prompts = [
+      {id:1, title:"Active listening scenario", text:"Your colleague is upset because a project deadline changed. Respond with empathy and clarification."},
+      {id:2, title:"Concise update", text:"Summarize the status of a team task in one or two sentences for a stakeholder email."},
+      {id:3, title:"Giving feedback", text:"Provide constructive feedback to a teammate who missed multiple review comments — use a positive, growth-focused tone."},
+      {id:4, title:"Asking for help", text:"Ask your manager for clarification and support on shifting priorities, keeping it respectful and specific."},
+      {id:5, title:"Conflict de-escalation", text:"A disagreement escalates in a meeting. Model a calm, de-escalating response to bring focus back to solutions."}
+    ];
+
+    const quizQuestions = [
+      {q:"Which is the best example of an open-ended question?", choices:["Did you finish?","Can you tell me how you approached this task?","You completed the task, right?"], a:1},
+      {q:"What does active listening include?", choices:["Interrupting when you know the answer","Paraphrasing what you heard","Avoiding eye contact"], a:1},
+      {q:"When giving feedback, it's best to:", choices:["Focus only on what went wrong","Use observations + impact + suggestion","Give vague hints"], a:1},
+      {q:"Nonverbal communication includes:", choices:["Tone of voice","Word choice only","Formatting in a document"], a:0},
+      {q:"A concise message should:", choices:["Include every detail","Lead with the main point","Be as long as possible"], a:1}
+    ];
+
+    /* localStorage keys */
+    const LS_EX = 'comm_practice_completed';
+    const LS_QUIZ = 'comm_quiz_score';
+
+    /* --- Initialization --- */
+    function $(sel){return document.querySelector(sel);}
+    function $all(sel){return Array.from(document.querySelectorAll(sel));}
+
+    // fill initial prompt
+    let currentPromptIndex = 0;
+    const exercisePromptEl = $('#exercise-prompt');
+    const exerciseInput = $('#exercise-input');
+    const feedbackEl = $('#feedback');
+    const completedCounter = $('#completed-count');
+    const progressFill = $('#progress-fill');
+    const progressText = $('#progress-text');
+    const dailyPromptEl = $('#daily-prompt');
+
+    function loadState() {
+      const completed = JSON.parse(localStorage.getItem(LS_EX) || '[]');
+      updateCompletedDisplay(completed.length);
+      const qscore = localStorage.getItem(LS_QUIZ);
+      $('#quiz-score').textContent = qscore ? qscore + ' / 5' : '—';
+      updateProgressBar(completed.length);
+    }
+
+    function updateCompletedDisplay(count){
+      completedCounter.textContent = count;
+    }
+
+    function updateProgressBar(done){
+      const total = prompts.length;
+      const pct = Math.round((done/total)*100);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = done + ' / ' + total;
+    }
+
+    function setPrompt(index){
+      currentPromptIndex = index % prompts.length;
+      const p = prompts[currentPromptIndex];
+      exercisePromptEl.innerHTML = '<strong>' + p.title + '</strong><div style="margin-top:6px;color:var(--muted)">'+p.text+'</div>';
+      exerciseInput.value = '';
+      feedbackEl.textContent = '';
+      exerciseInput.focus();
+    }
+
+    // Daily prompt: rotate by date to show variety
+    function setDailyPrompt(){
+      const d = new Date();
+      const idx = d.getDate() % prompts.length;
+      dailyPromptEl.textContent = prompts[idx].text;
+    }
+
+    /* --- Practice features --- */
+    function startPractice(){
+      setPrompt(0);
+      window.scrollTo({top:document.getElementById('exercise').offsetTop - 20, behavior:'smooth'});
+    }
+
+    $('#next-prompt-btn').addEventListener('click', ()=>{
+      setPrompt(currentPromptIndex + 1);
+    });
+
+    $('#suggest-btn').addEventListener('click', ()=>{
+      const p = prompts[currentPromptIndex];
+      const suggestions = generateSuggestions(p.id);
+      // show helpful structure
+      feedbackEl.innerHTML = '<strong>Suggestion (structure):</strong><div style="margin-top:6px;color:var(--muted)">'+suggestions+'</div>';
+    });
+
+    $('#check-btn').addEventListener('click', ()=>{
+      const text = exerciseInput.value.trim();
+      if(!text){ feedbackEl.textContent = 'Please write a response first (try paraphrasing or adding an empathy statement).'; return; }
+      const score = assessResponse(text);
+      const completed = JSON.parse(localStorage.getItem(LS_EX) || '[]');
+      const pid = prompts[currentPromptIndex].id;
+      if(!completed.includes(pid)){
+        completed.push(pid);
+        localStorage.setItem(LS_EX, JSON.stringify(completed));
+      }
+      updateCompletedDisplay(completed.length);
+      updateProgressBar(completed.length);
+
+      feedbackEl.innerHTML = `<strong>Feedback:</strong> ${score.message} <div style="margin-top:8px;color:var(--muted)">Tips: ${score.tips}</div>`;
+    });
+
+    function generateSuggestions(pid){
+      // lightweight templates depending on prompt id (no AI)
+      switch(pid){
+        case 1:
+          return "Start with empathy: 'I can see this change has been frustrating.' Then clarify: 'Can you tell me which part is most urgent for you?' End with an offer: 'I can help prioritize the tasks.'";
+        case 2:
+          return "One-sentence summary: 'Status: Feature A is 80% done; waiting on QA results; expected delivery: Friday.'";
+        case 3:
+          return "Use 'Observation + Impact + Suggestion' format: 'I noticed X. This causes Y. I'd suggest Z next time.'";
+        case 4:
+          return "Be specific: 'I'd like clarity on priority between A and B so I can allocate time. Can we schedule 15 minutes?'";
+        case 5:
+          return "De-escalation template: 'Let's pause for a second. I hear both points. Can we list the shared goals and pick one actionable step?'";
+        default:
+          return "Try starting with a short empathic line, then one clarifying question, then a next step.";
+      }
+    }
+
+    function assessResponse(text){
+      // Simple heuristic-based feedback (local-only)
+      const lower = text.toLowerCase();
+      const empathy = /i understand|i can see|that must be|sounds like|i hear you|sorry you/i.test(lower);
+      const clarify = /can you|could you|what|why|how|when|which/i.test(lower);
+      const concise = text.split(/[.?!]/).filter(Boolean).slice(0,2).join(' ').length < 220;
+
+      let score = 0;
+      if(empathy) score += 1;
+      if(clarify) score += 1;
+      if(concise) score += 1;
+
+      const tips = [];
+      if(!empathy) tips.push('Add an empathy line.');
+      if(!clarify) tips.push('Ask a clarifying/open question.');
+      if(!concise) tips.push('Shorten sentences, lead with the main point.');
+
+      if(score === 3) {
+        return {message:'Strong response — empathy, clarity, and concision are present.', tips: tips.join(' ') || 'Well done!'};
+      } else if(score === 2) {
+        return {message:'Good response — you have some strong elements. A small improvement will help.', tips: tips.join(' ')};
+      } else {
+        return {message:'Needs improvement — try using empathy + a clarifying question + a short next step.', tips: tips.join(' ')};
+      }
+    }
+
+    function copyDaily(){
+      navigator.clipboard?.writeText(dailyPromptEl.textContent || '')
+        .then(()=> alert('Daily prompt copied to clipboard — paste into your notes.'))
+        .catch(()=> alert('Copy failed — select and copy manually.'));
+    }
+
+    /* --- Quiz features --- */
+    const quizArea = $('#quiz-area');
+    let quizState = {current:0, selected:null, score:0, answers:[]};
+
+    $('#start-quiz-btn').addEventListener('click', ()=>{ startQuiz(); });
+    $('#reset-quiz-btn').addEventListener('click', ()=>{ localStorage.removeItem(LS_QUIZ); quizState = {current:0, selected:null, score:0, answers:[]}; $('#quiz-score').textContent='—'; renderQuizIntro(); });
+
+    function renderQuizIntro(){
+      quizArea.innerHTML = `<div class="muted">Click <strong>Start Quiz</strong> to begin the 5-question multiple-choice quiz. You can go forward/back. Answers stored locally.</div>`;
+    }
+
+    function startQuiz(){
+      quizState = {current:0, selected:null, score:0, answers:[]};
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion(){
+      const q = quizQuestions[quizState.current];
+      quizArea.innerHTML = `
+        <div class="quiz-q"><strong>Q ${quizState.current+1} of ${quizQuestions.length}:</strong> ${q.q}</div>
+        <div class="options" role="list">
+          ${q.choices.map((c,i)=>`<div role="option" tabindex="0" class="option" data-index="${i}">${String.fromCharCode(65+i)}. ${c}</div>`).join('')}
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="btn" id="prev-q" ${quizState.current===0?'disabled':''}>Previous</button>
+          <button class="btn" id="next-q">Next</button>
+          <button class="btn ghost" id="submit-q">Submit answer</button>
+          <div style="margin-left:auto;color:var(--muted)">Score so far: <strong id="temp-score">${quizState.score}</strong></div>
+        </div>
+      `;
+      // wire up options
+      $all('.option').forEach(opt=>{
+        opt.addEventListener('click', ()=> {
+          $all('.option').forEach(o=>o.classList.remove('selected'));
+          opt.classList.add('selected');
+          quizState.selected = Number(opt.dataset.index);
+        });
+        opt.addEventListener('keydown', (e)=>{ if(e.key==='Enter') opt.click(); });
+      });
+      $('#prev-q').addEventListener('click', ()=>{ navigateQuiz(-1); });
+      $('#next-q').addEventListener('click', ()=>{ navigateQuiz(1); });
+      $('#submit-q').addEventListener('click', ()=>{ submitAnswer(); });
+      $('#temp-score').textContent = quizState.score;
+    }
+
+    function navigateQuiz(dir){
+      const next = quizState.current + dir;
+      if(next < 0 || next >= quizQuestions.length) return;
+      // save selected answer if any
+      quizState.current = next;
+      quizState.selected = null;
+      renderQuizQuestion();
+    }
+
+    function submitAnswer(){
+      if(quizState.selected === null){ alert('Select an option first.'); return; }
+      const q = quizQuestions[quizState.current];
+      const correct = (quizState.selected === q.a);
+      if(correct) quizState.score += 1;
+      quizState.answers.push({q:quizState.current, selected:quizState.selected, correct});
+      // move next or finish
+      if(quizState.current < quizQuestions.length - 1){
+        quizState.current += 1;
+        quizState.selected = null;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz(){
+      localStorage.setItem(LS_QUIZ, String(quizState.score));
+      $('#quiz-score').textContent = quizState.score + ' / ' + quizQuestions.length;
+      let resultsHtml = `<div class="muted"><strong>Quiz complete.</strong> Score: ${quizState.score} / ${quizQuestions.length}</div>`;
+      resultsHtml += '<div style="margin-top:8px;color:var(--muted)">';
+      quizState.answers.forEach(a=>{
+        const q = quizQuestions[a.q];
+        resultsHtml += `<div style="margin-top:6px"><strong>Q${a.q+1}</strong> ${q.q}<br> Your answer: ${q.choices[a.selected]} — ${a.correct?'<strong>Correct</strong>':'<strong>Incorrect</strong>'}<br></div>`;
+      });
+      resultsHtml += '</div>';
+      quizArea.innerHTML = resultsHtml;
+    }
+
+    /* --- on load --- */
+    document.addEventListener('DOMContentLoaded', ()=>{
+      setPrompt(0);
+      setDailyPrompt();
+      loadState();
+      renderQuizIntro();
+      // keyboard shortcut: Ctrl+Enter to check practice
+      window.addEventListener('keydown', (e)=>{
+        if(e.ctrlKey && e.key === 'Enter'){ $('#check-btn').click(); }
+      });
+    });
+
+    // small accessibility improvements: focus outline
+    document.addEventListener('keyup', (e)=>{ if(e.key==='Tab') document.body.classList.add('show-focus'); });
+
+    // expose some helpers for manual testing in console (optional)
+    window._comm = {prompts, startPractice, setPrompt, assessResponse};
+
+  </script>
+</body>
+</html>
+ 
